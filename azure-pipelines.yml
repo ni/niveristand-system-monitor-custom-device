@@ -8,6 +8,14 @@ trigger:
 variables:
   - name: ConvertNetCore
     value: false
+  - name: BranchToBuild
+    value: $[
+      iif(
+        ne(variables['System.PullRequest.SourceBranch'], ''),
+        variables['System.PullRequest.SourceBranch'],
+        variables['Build.SourceBranch']
+      )
+      ]
 
 resources:
   repositories:
@@ -83,7 +91,7 @@ stages:
             destination: 'System Monitor/Linux_x64'
       
     releaseVersion: '27.0.0'
-    branch: 'main'
+    branch: $(BranchToBuild)
     debugBuild: 'no'
     buildOutputLocation: 'Built'
     archiveLocation: '\\nirvana\Measurements\VeriStandAddons\netcore\ni_system_monitor_custom_device'
