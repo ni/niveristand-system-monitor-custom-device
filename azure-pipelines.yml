@@ -95,4 +95,4 @@ stages:
     debugBuild: 'no'
     buildOutputLocation: 'Built'
     archiveLocation: '\\nirvana\Measurements\VeriStandAddons\netcore\ni_system_monitor_custom_device'
-    repoName: 'ni_system_monitor_custom_device'
+    repoName: 'ni-system-monitor-custom-device'
